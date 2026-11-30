@@ -10,13 +10,29 @@ structures, keywords, CTAs) from a small knowledge base of example posts and use
 I built this to learn how retrieval, prompt design and output validation fit together in a real full-stack app,
 with auth, usage limits and an admin panel around it.
 
+![A generated post with its quality score and analysis](docs/screenshots/generated-post.png)
+
+## Screenshots
+
+| Generate | Enhance |
+|---|---|
+| ![Generate form](docs/screenshots/generate-form.png) | ![Enhance: draft analysis and suggestions](docs/screenshots/enhance.png) |
+| **Dashboard** | **History** |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![History](docs/screenshots/history.png) |
+| **Analytics** | **Admin: knowledge base** |
+| ![Analytics](docs/screenshots/analytics.png) | ![Admin panel](docs/screenshots/admin.png) |
+
+<sub>Screenshots use the built-in mock model, which builds posts from templates. With an OpenAI or Anthropic key, the
+wording is written by the model.</sub>
+
 ## Features
 
 - **Generate** a post from a form: what you did, the tools you used, tone, audience, length.
 - **Enhance** an existing draft: hook strength, readability, keyword and structure analysis, concrete suggestions, and a rewritten version.
 - **Quality score** for every post (hook, keywords, readability, structure). It's a writing-quality score, not a reach prediction.
 - **History**: view, edit, copy and delete saved posts; edit hashtags.
-- **Free / Premium plans** with daily limits, all driven by config. Payments are mocked for now.
+- **Free / Premium plans** with daily limits, all driven by config. There's no real billing: in development, an
+  "upgrade" button on Settings switches the plan so both tiers can be tried.
 - **Admin panel**: upload CSV/JSON datasets into the knowledge base, browse records, see usage and errors.
 - **Pluggable providers**: swap the LLM (mock, OpenAI, Anthropic) or the embedding model with an env variable.
 
@@ -59,8 +75,8 @@ A few decisions worth mentioning:
 - **Hybrid retrieval.** Pure vector similarity with small data was noisy, so results are re-ranked with keyword overlap
   and metadata matches (weights are configurable).
 - **User input and retrieved data are treated as untrusted** in the prompt and kept in separate sections, to limit prompt injection.
-- **Everything provider-specific sits behind an interface** (`ai/`, `embeddings/`, `rag/vector_store.py`,
-  `services/payment_service.py`), wired up in `services/container.py`. The mock LLM and hashing embeddings mean the whole
+- **Everything provider-specific sits behind an interface** (`ai/`, `embeddings/`, `rag/vector_store.py`),
+  wired up in `services/container.py`. The mock LLM and hashing embeddings mean the whole
   app runs and tests without any API key.
 
 ## Project structure
@@ -112,7 +128,8 @@ copy .env.example .env.local      # macOS/Linux: cp .env.example .env.local
 npm run dev                       # http://localhost:3000
 ```
 
-Log in with the demo account from `backend/.env` (`DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD`).
+Log in with the demo account from `backend/.env` (`DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD`). To see the admin panel
+with it, add that email to `ADMIN_EMAILS` before running the seed script.
 
 By default it runs on SQLite with the mock LLM, so no keys or database server are needed.
 
@@ -217,5 +234,5 @@ Full interactive docs at `/docs` when running in development.
 - Hashing embeddings are lexical; OpenAI embeddings give much better semantic retrieval.
 - The sample dataset is small and synthetic. A curated dataset of a few hundred real, licensed examples is the next step.
 - Tokens are stored in `localStorage`; moving to httpOnly cookies is on the list.
-- Rate limiting is in-memory (single instance only), ingestion is synchronous, payments are mocked.
-- Planned: Stripe/Razorpay, a cross-encoder reranker, personalisation from the user profile, Hindi/Marathi support.
+- Rate limiting is in-memory (single instance only) and ingestion is synchronous.
+- Ideas for next: a cross-encoder reranker, personalisation from the user profile, Hindi/Marathi support.

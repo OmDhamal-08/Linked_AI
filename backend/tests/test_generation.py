@@ -37,6 +37,21 @@ def test_generated_post_never_leaks_internal_terms(client, seeded, premium_user)
         assert term not in text
 
 
+def test_post_about_a_rag_project_is_not_rejected_as_leakage(client, seeded, premium_user):
+    response = client.post(
+        "/api/v1/posts/generate",
+        json=generate_payload(
+            category="project",
+            topic="RAG chatbot",
+            event="Built a RAG chatbot that answers questions from college notes using FastAPI and pgvector",
+            keywords=["FastAPI", "RAG"],
+        ),
+        headers=premium_user,
+    )
+    assert response.status_code == 200, response.text
+    assert "rag" in response.json()["post"].lower()
+
+
 def test_generation_does_not_fabricate_numbers(client, seeded, premium_user):
     response = client.post(
         "/api/v1/posts/generate",

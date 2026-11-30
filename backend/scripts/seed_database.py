@@ -41,6 +41,7 @@ def main() -> int:
                     email=settings.demo_user_email.lower(),
                     name="Demo User",
                     plan="free",
+                    is_admin=settings.demo_user_email.lower() in settings.admin_email_list,
                     password_hash=hash_password(settings.demo_user_password),
                 )
             )
