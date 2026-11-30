@@ -58,7 +58,15 @@ class PostValidator:
             return ValidationResult(cleaned, issues)
 
         lowered = cleaned.lower()
-        leakage = [t for t in self._taxonomy["leakage_terms"] if re.search(r"\b" + re.escape(t) + r"\b", lowered)]
+        facts_lowered = user_facts.lower()
+
+        def mentions(term: str, haystack: str) -> bool:
+            return re.search(r"\b" + re.escape(term) + r"\b", haystack) is not None
+
+        # A term the user wrote themselves (e.g. "Built a RAG chatbot") is their subject, not a leak.
+        leakage = [
+            t for t in self._taxonomy["leakage_terms"] if mentions(t, lowered) and not mentions(t, facts_lowered)
+        ]
         if leakage:
             issues.append(ValidationIssue("severe", "leakage", "Output mentions internal system terms."))
 
@@ -92,8 +100,9 @@ class PostValidator:
         if len(paragraphs) != len(set(paragraphs)):
             issues.append(ValidationIssue("severe", "repetition", "Output repeats a paragraph."))
 
-        facts = user_facts.lower()
-        invented = [n for n in NUMBER_RE.findall(cleaned) if n not in facts and n.rstrip("%") not in facts]
+        invented = [
+            n for n in NUMBER_RE.findall(cleaned) if n not in facts_lowered and n.rstrip("%") not in facts_lowered
+        ]
         if invented:
             issues.append(ValidationIssue("warning", "unsupported_number", "Check numbers that were not in your input."))
 

@@ -50,6 +50,21 @@ def test_validator_flags_leakage_spam_and_repetition():
     assert "repetition" in repeated.codes
 
 
+def test_validator_allows_system_terms_the_user_wrote_but_not_others():
+    validator = PostValidator(get_settings())
+    facts = "RAG chatbot Built a RAG chatbot over college notes using vector search"
+    own_topic = validator.validate(
+        "I built a RAG chatbot over my college notes using vector search.", user_facts=facts, target_words=12, keywords=[], topic="RAG chatbot"
+    )
+    assert "leakage" not in own_topic.codes
+
+    # Terms the user never mentioned are still treated as leaks.
+    leaked = validator.validate(
+        "I built a RAG chatbot. The retrieved knowledge base shaped this post.", user_facts=facts, target_words=12, keywords=[], topic="RAG chatbot"
+    )
+    assert "leakage" in leaked.codes and leaked.has_severe
+
+
 def test_validator_strips_preamble_and_limits_hashtags():
     validator = PostValidator(get_settings())
     text = "Here is your post:\nI built a tool.\n\nSo much learning #one #two #three #four #five #six #seven"
