@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await apiFetch("/auth/logout", { method: "POST" });
     } catch {
-      // Logging out locally must always work, even if the server is unreachable.
+      // log out locally even if the API call fails
     }
     clearToken();
     setUser(null);

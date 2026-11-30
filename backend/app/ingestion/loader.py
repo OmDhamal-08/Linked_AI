@@ -1,5 +1,3 @@
-"""Reads CSV and JSON dataset files into a list of raw row dictionaries."""
-
 import csv
 import io
 import json

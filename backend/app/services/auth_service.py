@@ -1,9 +1,3 @@
-"""Email/password authentication.
-
-Passwords are hashed with PBKDF2 (see core/security.py) and the API issues a
-signed JWT on signup/login. Every protected route decodes that token to find the user.
-"""
-
 import re
 from typing import Any
 

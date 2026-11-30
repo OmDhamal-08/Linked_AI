@@ -9,7 +9,7 @@ def utcnow() -> datetime:
 
 
 class Base(DeclarativeBase):
-    """Declarative base shared by all ORM models."""
+    pass
 
 
 def timestamp_column(**kwargs):

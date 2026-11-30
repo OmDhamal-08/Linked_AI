@@ -5,7 +5,6 @@ import { type ReactNode, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { Spinner } from "@/components/ui/feedback";
 
-/** Protects authenticated routes. Unauthenticated visitors are sent to /login with a return path. */
 export function AuthGuard({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();

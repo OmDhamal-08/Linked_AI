@@ -1,10 +1,3 @@
-"""Row validation for dataset ingestion.
-
-Checks that a raw row has usable text and normalises the optional metadata.
-Values that are not in the taxonomy are dropped (set to None) so the NLP
-pipeline regenerates them instead of storing junk labels.
-"""
-
 import re
 from typing import Any
 

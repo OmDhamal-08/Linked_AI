@@ -10,7 +10,6 @@ export const LOADING_MESSAGES = [
   "Checking quality...",
 ];
 
-/** Cycles progress messages while a request runs, with a Cancel action. */
 export function LoadingSteps({ active, onCancel }: { active: boolean; onCancel?: () => void }) {
   const [index, setIndex] = useState(0);
 

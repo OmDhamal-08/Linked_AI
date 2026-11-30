@@ -1,5 +1,3 @@
-"""Query Analyzer: turns structured user input (or an existing post) into a semantic RAG query."""
-
 from dataclasses import dataclass, field
 
 from app.nlp.analysis import detect_category, extract_keywords

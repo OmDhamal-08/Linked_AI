@@ -1,4 +1,4 @@
-/** Shapes returned by the FastAPI backend. Keep in sync with app/api and app/services. */
+// Response shapes from the FastAPI backend (app/api/v1).
 
 export type Plan = "free" | "premium";
 

@@ -1,5 +1,3 @@
-"""AI orchestrator: primary provider, optional fallback, uniform errors and logging."""
-
 import logging
 import time
 

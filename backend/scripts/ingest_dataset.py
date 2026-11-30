@@ -1,8 +1,6 @@
-"""Ingest CSV/JSON knowledge datasets from data/raw/ (or a given file) into the knowledge base.
+"""Load CSV/JSON files from data/raw/ (or one given file) into the knowledge base.
 
-Usage (from backend/):
-    python scripts/ingest_dataset.py                 # every .csv/.json in data/raw/
-    python scripts/ingest_dataset.py path/to/file.csv
+    python scripts/ingest_dataset.py [path/to/file.csv]
 """
 
 import argparse

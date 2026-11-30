@@ -1,5 +1,3 @@
-"""Aggregates retrieved records into content intelligence (patterns only, no source text)."""
-
 from collections import Counter
 from typing import Any
 

@@ -1,5 +1,3 @@
-"""OpenAI embeddings adapter (REST via httpx)."""
-
 import httpx
 
 from app.embeddings.base import EmbeddingProvider

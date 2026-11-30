@@ -1,15 +1,7 @@
-"""RAG evaluation harness.
+"""Evaluate retrieval against evaluation/test_queries.json.
 
-Runs every query in evaluation/test_queries.json through the real query analyzer and
-retriever, then reports:
-  - Precision@K : share of the top-K results whose knowledge category matches the expected one
-  - Hit@K       : share of queries where at least one top-K result matches the category
-  - Topic relevance, Tone alignment, Keyword relevance (share of top-K items sharing a relevant keyword)
+Reports precision@K, hit@K and topic/tone/keyword relevance.
 
-Use it to compare embedding models, K values, chunking, prompts or rerankers.
-These numbers are only meaningful on a real knowledge base; the bundled synthetic dataset is for development.
-
-Usage (from backend/, after ingesting data):
     python evaluation/evaluate_rag.py --k 5
     python evaluation/evaluate_rag.py --k 3 --report evaluation/report_k3.json
 """

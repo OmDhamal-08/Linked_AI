@@ -1,8 +1,3 @@
-"""FastAPI application factory.
-
-Run locally:  uvicorn app.main:app --reload
-"""
-
 import logging
 import time
 import uuid

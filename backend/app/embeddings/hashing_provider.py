@@ -1,9 +1,4 @@
-"""Local, dependency-free embedding provider (feature hashing over unigrams and bigrams).
-
-It is deterministic and needs no API key, so development and tests always work.
-Quality is lexical rather than semantic: swap in the OpenAI provider for
-real semantic search.
-"""
+"""Cheap local embeddings using feature hashing. Lexical only, but needs no API key."""
 
 import hashlib
 import math

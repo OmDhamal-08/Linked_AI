@@ -1,8 +1,4 @@
-"""Post Validator: checks AI output before it reaches the user.
-
-Severe issues trigger one regeneration in PostService. Minor issues are cleaned
-or reported as suggestions.
-"""
+"""Checks LLM output before it is shown. Severe problems trigger one retry."""
 
 import re
 from dataclasses import dataclass, field
@@ -63,7 +59,7 @@ class PostValidator:
         def mentions(term: str, haystack: str) -> bool:
             return re.search(r"\b" + re.escape(term) + r"\b", haystack) is not None
 
-        # A term the user wrote themselves (e.g. "Built a RAG chatbot") is their subject, not a leak.
+        # fine if the user wrote it themselves, e.g. "built a RAG chatbot"
         leakage = [
             t for t in self._taxonomy["leakage_terms"] if mentions(t, lowered) and not mentions(t, facts_lowered)
         ]

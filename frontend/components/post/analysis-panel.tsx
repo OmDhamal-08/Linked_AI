@@ -9,7 +9,6 @@ interface Props {
   missingKeywords?: string[];
 }
 
-/** Plain-language breakdown of the post: what was detected and what to improve. */
 export function AnalysisPanel({ analysis, suggestions, hookStrength, missingKeywords = [] }: Props) {
   const hook = hookStrength ?? analysis?.hook_strength;
   return (

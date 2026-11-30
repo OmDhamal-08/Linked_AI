@@ -1,8 +1,4 @@
-"""Knowledge base models.
-
-knowledge_items stores derived metadata (topic, hook type, structure, keywords...)
-and an embedding. The original post text is not stored; only its hash, for dedupe.
-"""
+"""Only derived metadata and the embedding are stored, not the original post (just its hash, for dedupe)."""
 
 from datetime import datetime
 from typing import Any

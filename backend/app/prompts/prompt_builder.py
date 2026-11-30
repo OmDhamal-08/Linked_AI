@@ -1,9 +1,3 @@
-"""Builds structured prompts from templates. Keeps giant prompts out of route files.
-
-Every prompt is split into a SYSTEM part and a USER part. User-supplied text is
-sanitised so it cannot close our section tags or impersonate instructions.
-"""
-
 import re
 from functools import lru_cache
 from pathlib import Path

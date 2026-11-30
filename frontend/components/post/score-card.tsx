@@ -18,7 +18,6 @@ function barColor(value: number): string {
   return "bg-red-400";
 }
 
-/** Writing quality score (hook, keywords, readability, structure). Not a reach prediction. */
 export function ScoreCard({ score, title = "Quality score" }: { score: QualityScore; title?: string }) {
   return (
     <section aria-labelledby="score-title" className="flex flex-col gap-4">

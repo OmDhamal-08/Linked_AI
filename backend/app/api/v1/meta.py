@@ -9,13 +9,13 @@ router = APIRouter(prefix="/meta", tags=["meta"])
 
 @router.get("/taxonomy")
 def taxonomy():
-    """Categories, tones, post types and other options. The frontend reads these instead of hard-coding them."""
+    """Form options (categories, tones, ...) for the frontend."""
     return public_options()
 
 
 @router.get("/plans")
 def plans(c: Container = Depends(get_app_container)):
-    """Plan limits from configuration, so pricing copy always matches the running system."""
+    """Plan limits, straight from config."""
     s = c.settings
     return {
         "free": {

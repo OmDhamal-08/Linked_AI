@@ -1,5 +1,3 @@
-"""Content analysis and suggestion building (deterministic, no LLM cost)."""
-
 import re
 from typing import Any
 

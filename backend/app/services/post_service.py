@@ -1,5 +1,3 @@
-"""Post history: list, read, edit and delete the current user's saved posts."""
-
 from typing import Any
 
 from sqlalchemy.orm import Session

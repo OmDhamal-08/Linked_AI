@@ -1,5 +1,3 @@
-"""Password hashing (PBKDF2-SHA256 from the standard library) and JWT helpers."""
-
 import base64
 import hashlib
 import hmac

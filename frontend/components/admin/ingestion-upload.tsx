@@ -7,7 +7,6 @@ import { Alert } from "@/components/ui/feedback";
 import { apiFetch, errorMessage } from "@/lib/api";
 import type { IngestionReport } from "@/types/api";
 
-/** Admin dataset upload. Shows the counts the backend reports for every ingestion. */
 export function IngestionUpload({ onDone }: { onDone?: () => void }) {
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);

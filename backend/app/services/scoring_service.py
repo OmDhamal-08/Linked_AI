@@ -1,8 +1,4 @@
-"""Quality score for a post: 0-100 on eight dimensions plus a weighted overall.
-
-These are rule-based checks on the text itself (readability, hook, keywords...).
-They say nothing about how many people will see the post.
-"""
+"""Writing-quality score (0-100) from simple text checks. Not a reach prediction."""
 
 from typing import Any
 

@@ -28,7 +28,7 @@ export default function EnhancePage() {
     try {
       const data = await apiFetch<EnhanceResponse>("/posts/enhance", {
         method: "POST",
-        // An empty tone means "keep my tone": omit it rather than sending an invalid value.
+        // empty tone = keep my tone, so leave it out
         json: { ...payload, tone: payload.tone || undefined },
         timeoutMs: 90_000,
       });

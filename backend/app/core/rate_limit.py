@@ -1,8 +1,4 @@
-"""In-memory sliding-window rate limiter.
-
-Fine while the API runs as a single process. With several instances, swap this
-class for a Redis-backed implementation with the same `hit` interface.
-"""
+"""In-memory rate limiter. Fine for a single process; multiple instances would need Redis."""
 
 import threading
 import time

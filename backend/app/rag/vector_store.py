@@ -1,11 +1,3 @@
-"""Vector storage abstraction.
-
-VectorStore is the only interface the rest of the app uses. Two implementations:
-- PgVectorStore: PostgreSQL + pgvector, cosine distance computed in SQL (production).
-- PythonVectorStore: JSON embeddings on any database, cosine computed in Python (dev/tests).
-Another backend (e.g. Pinecone) would be one more subclass with the same search method.
-"""
-
 import logging
 import math
 from abc import ABC, abstractmethod

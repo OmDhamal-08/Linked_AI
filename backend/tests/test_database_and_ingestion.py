@@ -22,8 +22,6 @@ GOOD_TEXT = (
 )
 
 
-# ---- database operations ----------------------------------------------------
-
 def test_post_and_analysis_are_saved_and_cascade_deleted():
     with get_session_factory()() as session:
         user = User(email="db-ops@linkdine-test.com", plan="free")
@@ -62,8 +60,6 @@ def test_pagination_and_type_filter_on_history(client, seeded, premium_user):
     assert len(page["items"]) == 2
     assert page["total"] >= 3
 
-
-# ---- ingestion: validation, cleaning, PII, dedupe ----------------------------
 
 def test_validate_record_requires_text():
     record, reason = validate_record({"category": "AI"})

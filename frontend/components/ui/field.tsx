@@ -12,7 +12,6 @@ interface FieldShellProps {
   children: (id: string, describedBy: string | undefined) => React.ReactNode;
 }
 
-/** Accessible wrapper: label, hint and error are linked to the control with aria attributes. */
 export function FieldShell({ label, error, hint, id, children }: FieldShellProps) {
   const generated = useId();
   const controlId = id ?? generated;

@@ -1,11 +1,6 @@
-"""Generates SYNTHETIC development data (no third-party posts are used or copied).
+"""Generates fake knowledge data and eval queries for development.
 
-Outputs:
-  data/raw/synthetic_knowledge.csv   knowledge records (some metadata left blank on purpose,
-                                     so the NLP pipeline must fill it in)
-  evaluation/test_queries.json       evaluation queries with expected category/tone/keywords
-
-Usage (from backend/):  python scripts/generate_synthetic_dataset.py
+    python scripts/generate_synthetic_dataset.py
 """
 
 import csv

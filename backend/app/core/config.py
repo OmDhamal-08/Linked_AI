@@ -1,9 +1,3 @@
-"""Application configuration loaded from environment variables (.env supported).
-
-Every tunable value lives here so that plans, limits, providers and the
-product name can be changed without touching code.
-"""
-
 from functools import lru_cache
 from pathlib import Path
 

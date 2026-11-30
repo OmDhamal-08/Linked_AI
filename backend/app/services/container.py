@@ -1,10 +1,4 @@
-"""Builds every service once, from configuration.
-
-This is plain manual dependency injection: each class receives what it needs in
-its constructor, and this file is the only place that decides which AI provider,
-embedding provider and vector store are used. Routes get services through
-`get_container()`; tests can swap the whole thing with `reset_container()`.
-"""
+"""Wires all the services together. Which providers get used is decided here, from .env."""
 
 import logging
 from dataclasses import dataclass
@@ -128,6 +122,5 @@ def get_container() -> Container:
 
 
 def reset_container(container: Container | None = None) -> None:
-    """Replace or clear the cached container (used by tests and scripts)."""
     global _container
     _container = container

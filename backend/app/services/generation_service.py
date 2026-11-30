@@ -1,11 +1,6 @@
-"""Writing workflows: generate a new post, enhance a draft, analyze a post.
+"""Generate / enhance / analyze.
 
-Generate and enhance both follow the same steps:
-check quota -> analyze input -> retrieve patterns (RAG) -> build prompt -> call LLM
--> validate output -> score -> save -> record usage.
-
-Free users get the analysis and a "blueprint" (structure, hooks, keywords).
-The full post is only written for plans allowed by FeatureAccessService.
+quota -> analyse input -> retrieve patterns -> prompt -> LLM -> validate -> score -> save
 """
 
 import json
@@ -66,8 +61,6 @@ class GenerationService:
         self._access = access
         self._usage = usage
         self._posts = posts
-
-    # ------------------------------------------------------------------ generate
 
     def generate(self, session: Session, user: User, req: GenerateRequest) -> dict[str, Any]:
         self._usage.assert_available(session, user, GENERATE)
@@ -242,8 +235,6 @@ class GenerationService:
         assert last_result is not None
         raise GenerationFailedError()
 
-    # ------------------------------------------------------------------ enhance
-
     def enhance(self, session: Session, user: User, req: EnhanceRequest) -> dict[str, Any]:
         self._usage.assert_available(session, user, ENHANCE)
         analysis = analyze_post(req.text)
@@ -369,8 +360,6 @@ class GenerationService:
             "usage": self._usage.summary(session, user),
         }
 
-    # ------------------------------------------------------------------ analyze
-
     def analyze(self, session: Session, user: User, req: AnalyzeRequest) -> dict[str, Any]:
         analysis = analyze_post(req.text)
         codes = missing_elements(analysis, req.text, analysis["keywords"][:3])
@@ -392,8 +381,6 @@ class GenerationService:
             self._usage.record(session, user, feature="analyze", status="success", provider=result.provider,
                                model=result.model, tokens_in=result.input_tokens, tokens_out=result.output_tokens)
         return {"analysis": analysis, "suggestions": suggestions, "score": score, "advanced": advanced, "plan": user.plan}
-
-    # ------------------------------------------------------------------ helpers
 
     def _save_post(
         self,

@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // muted blue accent, used sparingly (primary button, links, active nav)
+        // accent for buttons, links, active nav
         brand: {
           50: "#f1f5f9",
           100: "#e2e8f0",

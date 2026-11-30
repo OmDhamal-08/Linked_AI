@@ -1,5 +1,3 @@
-"""Text cleaning and content hashing used for deduplication."""
-
 import hashlib
 import html
 import re
