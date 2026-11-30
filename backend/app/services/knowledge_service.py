@@ -1,5 +1,3 @@
-"""Admin knowledge-base operations: ingestion jobs, browsing and deleting records."""
-
 from datetime import datetime, timezone
 from typing import Any
 

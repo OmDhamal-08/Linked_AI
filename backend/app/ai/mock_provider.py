@@ -1,8 +1,4 @@
-"""Deterministic mock LLM for development, tests and UI work without API credits.
-
-It composes text ONLY from the user's own inputs and the structured variables
-supplied by the PromptBuilder, so it never fabricates achievements or statistics.
-"""
+"""Fake LLM for local dev and tests. It only reuses the user's own input, so it never makes up facts."""
 
 import hashlib
 import json
@@ -71,8 +67,6 @@ class MockAIProvider(AIProvider):
             output_tokens=estimate_tokens(text),
             latency_ms=round(latency, 2),
         )
-
-    # ---- task handlers -------------------------------------------------
 
     def _generate(self, v: dict) -> str:
         topic = v.get("topic", "this topic")

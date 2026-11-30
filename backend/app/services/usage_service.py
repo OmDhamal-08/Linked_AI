@@ -1,5 +1,3 @@
-"""Usage limits, tracking and cost estimation."""
-
 from datetime import date, datetime, timezone
 from typing import Any
 

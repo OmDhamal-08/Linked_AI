@@ -8,7 +8,7 @@ from app.models.user import new_id
 
 
 class UsageLog(Base):
-    """One row per AI-backed feature request. Used for quotas, billing and cost analysis."""
+    """One row per AI request. Used for quotas and cost tracking."""
 
     __tablename__ = "usage_logs"
 

@@ -1,5 +1,3 @@
-"""Structured JSON logging with request-id correlation and secret redaction."""
-
 import json
 import logging
 import sys

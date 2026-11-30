@@ -25,7 +25,6 @@ const CTA_LABELS: Record<string, string> = {
   none: "None",
 };
 
-/** Generate-post form. Validation mirrors the backend; the page owns the API call. */
 export function GenerateForm({ taxonomy, isPremium, submitting, onSubmit }: Props) {
   const form = useForm<GenerateFormValues, unknown, GeneratePayload>({
     resolver: zodResolver(generateSchema),

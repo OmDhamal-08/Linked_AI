@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Security headers. Secrets never reach the browser: only NEXT_PUBLIC_* values are bundled.
+  // basic security headers
   async headers() {
     return [
       {

@@ -1,5 +1,3 @@
-"""Builds AI providers from configuration. Missing credentials fall back to the mock provider with a warning."""
-
 from app.ai.anthropic_provider import AnthropicProvider
 from app.ai.base import AIProvider
 from app.ai.mock_provider import MockAIProvider

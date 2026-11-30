@@ -1,5 +1,3 @@
-"""Anthropic Messages API adapter (REST via httpx; no SDK required)."""
-
 import time
 
 import httpx

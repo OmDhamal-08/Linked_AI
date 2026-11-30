@@ -1,10 +1,5 @@
-"""Hybrid retriever: semantic similarity + metadata filtering + keyword matching, then top-K.
-
-Pipeline:
-1. Vector search with metadata filters (over-fetch K * multiplier candidates).
-2. If too few candidates, relax the filters and merge (never return nothing when data exists).
-3. Re-score each candidate with weighted vector, keyword, and metadata signals.
-4. Sort by the combined score and keep the top K.
+"""Hybrid search: vector search with filters, relax the filters if there are too few hits,
+then re-rank by a weighted vector + keyword + metadata score.
 """
 
 from dataclasses import dataclass, field

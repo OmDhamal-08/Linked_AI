@@ -2,7 +2,6 @@ import { Badge } from "@/components/ui/feedback";
 import { titleCase } from "@/lib/utils";
 import type { Blueprint, Suggestion } from "@/types/api";
 
-/** What free users receive instead of the full post: a plan you can write from, with suggestions. */
 export function BlueprintView({ blueprint, suggestions }: { blueprint: Blueprint; suggestions: Suggestion[] }) {
   return (
     <div className="flex flex-col gap-6">

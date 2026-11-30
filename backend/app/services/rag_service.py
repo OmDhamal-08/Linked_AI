@@ -1,5 +1,3 @@
-"""RAG orchestration: analyzed query -> retrieval -> content intelligence."""
-
 import logging
 from dataclasses import dataclass, field
 from typing import Any

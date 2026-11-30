@@ -16,7 +16,6 @@ interface Props {
   onChange?: (text: string) => void;
 }
 
-/** Enhance-post form. The left column of the Enhance page. */
 export function EnhanceForm({ taxonomy, submitting, onSubmit, onChange }: Props) {
   const form = useForm<EnhanceFormValues, unknown, EnhancePayload>({
     resolver: zodResolver(enhanceSchema),

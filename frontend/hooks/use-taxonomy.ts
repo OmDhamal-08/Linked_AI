@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import type { PlansInfo, Taxonomy } from "@/types/api";
 
-/** Loads option lists from the backend so the UI never hard-codes categories or tones. */
 export function useTaxonomy() {
   const [taxonomy, setTaxonomy] = useState<Taxonomy | null>(null);
   const [error, setError] = useState<string | null>(null);

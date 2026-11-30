@@ -1,9 +1,4 @@
-"""Subscription lifecycle. The user's `plan` column is the source of truth for access.
-
-There is no payment gateway yet. `activate_premium` is the one place where a real
-gateway (Stripe/Razorpay) would be called before switching the plan; until then it
-only works when ALLOW_MOCK_PAYMENTS is on and we are not in production.
-"""
+"""Plan changes. There are no real payments: upgrading only works with ALLOW_MOCK_PAYMENTS on, outside production."""
 
 import uuid
 from datetime import datetime, timedelta, timezone

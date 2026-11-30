@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-/**
- * Form validation schemas. These mirror the backend rules (see app/schemas/posts.py).
- * The backend is the source of truth; these give fast, friendly feedback on the client.
- */
+// Same rules as backend/app/schemas/posts.py, just for quicker feedback in the form.
 
 const trimmed = (min: number, max: number, label: string) =>
   z

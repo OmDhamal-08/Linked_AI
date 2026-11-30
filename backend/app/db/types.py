@@ -1,9 +1,4 @@
-"""Portable embedding column type.
-
-On PostgreSQL the column is a pgvector `vector(N)` (fast cosine search).
-On other dialects (SQLite used for local dev and tests) it is a JSON list,
-and similarity is computed in Python by the PythonVectorStore.
-"""
+"""Embedding column: pgvector on Postgres, a JSON list everywhere else (SQLite)."""
 
 from typing import Any
 

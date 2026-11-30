@@ -1,5 +1,3 @@
-"""OpenAI Chat Completions adapter (REST via httpx; no SDK required)."""
-
 import time
 
 import httpx

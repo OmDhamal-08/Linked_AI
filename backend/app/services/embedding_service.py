@@ -1,5 +1,3 @@
-"""Embedding service: batching for documents, cached single-query embeddings."""
-
 import logging
 from collections import OrderedDict
 

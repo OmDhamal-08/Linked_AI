@@ -14,7 +14,6 @@ function normalise(tag: string): string {
   return tag.trim().replace(/^#+/, "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 40);
 }
 
-/** Accept, remove or add hashtags. Keeps the list short and relevant (max 5 by default). */
 export function HashtagEditor({ value, onChange, max = 5 }: Props) {
   const [draft, setDraft] = useState("");
 

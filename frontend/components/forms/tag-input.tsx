@@ -14,7 +14,6 @@ interface Props {
   placeholder?: string;
 }
 
-/** Keyword chips. Enter or comma adds a term; duplicates are ignored case-insensitively. */
 export function TagInput({ label, value, onChange, max = 10, hint, error, placeholder }: Props) {
   const [draft, setDraft] = useState("");
   const id = useId();

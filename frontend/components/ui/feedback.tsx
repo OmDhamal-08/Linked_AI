@@ -17,7 +17,6 @@ export function Badge({ tone = "neutral", className, ...props }: HTMLAttributes<
   );
 }
 
-/** Inline status message. Uses role="alert" for errors so screen readers announce them. */
 export function Alert({ tone = "neutral", title, children }: { tone?: Tone; title?: string; children?: ReactNode }) {
   const isError = tone === "danger";
   return (

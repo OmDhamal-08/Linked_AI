@@ -1,4 +1,4 @@
-"""Shared test fixtures. Environment variables are set BEFORE the app is imported."""
+# Env vars have to be set before the app is imported.
 
 import os
 import tempfile
@@ -53,7 +53,6 @@ def client():
 
 @pytest.fixture(scope="session")
 def seeded(client):
-    """Ingest the synthetic knowledge base once for the whole test session."""
     from app.services.container import get_container
 
     container = get_container()

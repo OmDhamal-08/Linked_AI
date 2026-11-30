@@ -55,7 +55,7 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  // Let callers cancel (for example when the user presses Cancel while a post is generating).
+  // so the Cancel button can abort a running request
   signal?.addEventListener("abort", () => controller.abort());
 
   let response: Response;
@@ -101,7 +101,7 @@ async function toApiError(response: Response): Promise<ApiError> {
       requestId = data.error.request_id ?? requestId;
     }
   } catch {
-    // Non-JSON body (for example a proxy error page): keep the friendly default.
+    // not JSON (e.g. a proxy error page), keep the default message
   }
   return new ApiError(message, response.status, code, details, requestId);
 }

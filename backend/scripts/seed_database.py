@@ -1,6 +1,5 @@
-"""Development seeding: creates tables, a demo user (free plan) and knowledge data.
+"""Create tables, a demo user and the sample knowledge base. Dev only.
 
-Refuses to run in production. Usage (from backend/):
     python scripts/seed_database.py
 """
 

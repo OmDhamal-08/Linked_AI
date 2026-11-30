@@ -1,8 +1,4 @@
-"""Deterministic text analysis shared by ingestion and the post analyzer.
-
-These are rule-based NLP helpers (no LLM calls), so they are free, fast and
-testable. Lexicons and regex patterns live in core/taxonomy.json.
-"""
+"""Rule-based text analysis (no LLM calls). Word lists and patterns are in core/taxonomy.json."""
 
 import re
 from collections import Counter

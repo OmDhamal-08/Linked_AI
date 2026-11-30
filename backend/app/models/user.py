@@ -12,7 +12,6 @@ def new_id() -> str:
 
 
 class User(Base):
-    """User account and profile. `plan` is the single source of truth for access."""
 
     __tablename__ = "users"
 

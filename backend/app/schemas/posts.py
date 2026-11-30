@@ -20,7 +20,6 @@ def _check_choice(value: str, allowed: list[str], label: str) -> str:
 
 
 class GenerateRequest(BaseModel):
-    """Structured input for generating a new post."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -79,7 +78,6 @@ class GenerateRequest(BaseModel):
 
 
 class EnhanceRequest(BaseModel):
-    """Input for enhancing an existing post."""
 
     model_config = ConfigDict(extra="forbid")
 

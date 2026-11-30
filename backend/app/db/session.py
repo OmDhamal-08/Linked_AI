@@ -34,7 +34,6 @@ def get_session_factory() -> sessionmaker[Session]:
 
 
 def get_db() -> Iterator[Session]:
-    """FastAPI dependency yielding a DB session that is always closed."""
     session = get_session_factory()()
     try:
         yield session

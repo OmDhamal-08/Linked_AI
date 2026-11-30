@@ -1,5 +1,3 @@
-"""Plan-based feature access. Do not hard-code plans in UI components; ask this service."""
-
 from app.core.config import Settings
 
 FREE = "free"

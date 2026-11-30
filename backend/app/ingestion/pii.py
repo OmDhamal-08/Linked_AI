@@ -1,5 +1,3 @@
-"""PII detection and redaction for ingested text. Runs before any embedding or storage."""
-
 import re
 
 PII_PATTERNS: dict[str, re.Pattern[str]] = {

@@ -1,10 +1,6 @@
-"""Ingestion pipeline:
+"""rows -> validate -> clean -> PII -> dedupe -> analyse -> embed -> store
 
-Raw rows -> validation -> cleaning -> PII check -> dedupe -> content analysis
--> metadata generation -> embedding -> vector storage.
-
-Only derived metadata and the embedding are stored. The source text is discarded
-after embedding, so third-party wording is never kept in the knowledge base.
+The original text is dropped after embedding; only metadata and the vector are kept.
 """
 
 import logging

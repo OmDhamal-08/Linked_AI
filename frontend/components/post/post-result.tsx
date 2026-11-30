@@ -26,7 +26,6 @@ interface Props {
   regenerating?: boolean;
 }
 
-/** Shows a generated or enhanced post with copy, regenerate, variations, edit, save and analysis. */
 export function PostResult({
   postId,
   text,

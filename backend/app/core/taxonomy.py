@@ -1,9 +1,3 @@
-"""Loads the editable taxonomy (categories, tones, lexicons, templates).
-
-The taxonomy lives in taxonomy.json so categories and vocabulary can be
-changed without code changes.
-"""
-
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -19,7 +13,7 @@ def get_taxonomy() -> dict[str, Any]:
 
 
 def public_options() -> dict[str, Any]:
-    """Subset of the taxonomy that is safe and useful to expose to the frontend."""
+    """The parts of the taxonomy the frontend needs."""
     t = get_taxonomy()
     return {
         "knowledge_categories": list(t["knowledge_categories"].keys()),

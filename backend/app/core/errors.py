@@ -1,6 +1,3 @@
-"""Application error types. Every error returned to clients is friendly and
-carries a machine-readable code; technical details stay in server logs."""
-
 from typing import Any
 
 
