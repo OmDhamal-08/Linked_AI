@@ -33,6 +33,8 @@ class QueryAnalyzer:
             category or "",
             request.topic,
             request.field,
+            request.event[:200] if request.event else "",
+            request.audience,
             request.category.replace("_", " "),
             " ".join(keywords[:6]),
             request.tone,

@@ -39,7 +39,7 @@ class OpenAIProvider(AIProvider):
 
         if response.status_code >= 400:
             retryable = response.status_code in (408, 409, 429) or response.status_code >= 500
-            raise ProviderError(f"openai http {response.status_code}", retryable=retryable)
+            raise ProviderError(f"openai http {response.status_code}: {response.text[:300]}", retryable=retryable)
 
         data = response.json()
         try:
