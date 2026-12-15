@@ -15,7 +15,15 @@ class UsageRepository:
             UsageLog.status != "rejected",
         )
         return int(session.scalar(stmt) or 0)
-
+    
+    def count_for_month(self, session: Session, user_id: str, month_start: date) -> int:
+        stmt = select(func.count()).where(
+            UsageLog.user_id == user_id,
+            UsageLog.request_date >= month_start,
+            UsageLog.status != "rejected",
+        )
+        return int(session.scalar(stmt) or 0)
+    
     def add(self, session: Session, **fields) -> UsageLog:
         row = UsageLog(**fields)
         session.add(row)

@@ -19,7 +19,12 @@ class FeatureAccessService:
         if feature == "generate_full_post":
             return self._settings.free_full_post_enabled
         return False
-
+    
+    def monthly_limit(self, plan: str) -> int:
+        if plan == PREMIUM:
+            return self._settings.premium_monthly_cap
+        return self._settings.free_monthly_cap
+    
     def daily_limit(self, plan: str, usage_feature: str) -> int:
         if plan == PREMIUM:
             return self._settings.premium_daily_cap
@@ -31,3 +36,4 @@ class FeatureAccessService:
 
     def max_variations(self, plan: str) -> int:
         return self._settings.premium_max_variations if plan == PREMIUM else 1
+
