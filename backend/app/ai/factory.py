@@ -5,6 +5,7 @@ from app.ai.openai_provider import OpenAIProvider
 from app.core.config import Settings
 from app.core.logging import get_logger, log_event
 import logging
+from app.ai.gemini_provider import GeminiProvider
 
 logger = get_logger(__name__)
 
@@ -13,13 +14,15 @@ def build_provider(name: str, *, api_key: str, model: str, base_url: str, timeou
     name = (name or "mock").lower()
     if name == "mock":
         return MockAIProvider(model=model or "mock-linkdine-v1")
-    if name in ("openai", "anthropic") and not api_key:
+    if name in ("openai", "anthropic", "gemini") and not api_key:
         log_event(logger, logging.WARNING, "ai_provider_missing_key", provider=name, fallback="mock")
         return MockAIProvider()
     if name == "openai":
         return OpenAIProvider(api_key, model or "gpt-4o-mini", base_url=base_url, timeout=timeout)
     if name == "anthropic":
         return AnthropicProvider(api_key, model or "claude-haiku-5-5", base_url=base_url, timeout=timeout)
+    if name == "gemini":
+        return GeminiProvider(api_key, model or "gemini-2.5-flash", base_url=base_url, timeout=timeout)
     raise ValueError(f"Unsupported AI provider: {name}")
 
 

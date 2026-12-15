@@ -2,14 +2,14 @@
   "summary": {
     "k": 5,
     "queries": 90,
-    "embedding_provider": "hashing",
-    "embedding_model": "hashing-384",
+    "embedding_provider": "local",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
     "vector_store": "python",
-    "precision_at_k": 0.867,
+    "precision_at_k": 0.84,
     "hit_at_k": 0.878,
-    "topic_relevance": 0.878,
-    "tone_alignment": 0.5,
-    "keyword_relevance": 0.604
+    "topic_relevance": 0.844,
+    "tone_alignment": 0.484,
+    "keyword_relevance": 0.578
   },
   "per_query": [
     {
@@ -42,7 +42,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.6,
+      "keyword_relevance": 0.8,
       "returned": 5
     },
     {
@@ -53,7 +53,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.6,
+      "keyword_relevance": 0.8,
       "returned": 5
     },
     {
@@ -174,7 +174,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.6,
-      "keyword_relevance": 0.6,
+      "keyword_relevance": 0.8,
       "returned": 5
     },
     {
@@ -196,7 +196,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.8,
+      "keyword_relevance": 1.0,
       "returned": 5
     },
     {
@@ -218,7 +218,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.8,
+      "keyword_relevance": 0.6,
       "returned": 5
     },
     {
@@ -269,11 +269,11 @@
       "query": "I want to write about authentication service for developers",
       "expected_category": "Backend Development",
       "detected_category": null,
-      "precision_at_k": 0.6,
+      "precision_at_k": 0.2,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.6,
-      "keyword_relevance": 0.6,
+      "tone_alignment": 0.8,
+      "keyword_relevance": 0.2,
       "returned": 5
     },
     {
@@ -302,11 +302,11 @@
       "query": "Accessible forms with accessibility and forms sharing a educational post",
       "expected_category": "Frontend Development",
       "detected_category": null,
-      "precision_at_k": 0.8,
+      "precision_at_k": 0.6,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.8,
-      "keyword_relevance": 0.4,
+      "tone_alignment": 0.4,
+      "keyword_relevance": 0.2,
       "returned": 5
     },
     {
@@ -317,7 +317,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.4,
+      "keyword_relevance": 0.2,
       "returned": 5
     },
     {
@@ -459,7 +459,7 @@
       "precision_at_k": 1.0,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.8,
+      "tone_alignment": 0.6,
       "keyword_relevance": 0.6,
       "returned": 5
     },
@@ -470,7 +470,7 @@
       "precision_at_k": 1.0,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.8,
+      "tone_alignment": 0.6,
       "keyword_relevance": 0.6,
       "returned": 5
     },
@@ -526,7 +526,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.6,
+      "keyword_relevance": 0.8,
       "returned": 5
     },
     {
@@ -555,11 +555,11 @@
       "query": "I want to write about secure coding for developers",
       "expected_category": "Cybersecurity",
       "detected_category": null,
-      "precision_at_k": 1.0,
+      "precision_at_k": 0.6,
       "hit_at_k": 1.0,
-      "topic_relevance": 1.0,
-      "tone_alignment": 0.6,
-      "keyword_relevance": 1.0,
+      "topic_relevance": 0.0,
+      "tone_alignment": 0.4,
+      "keyword_relevance": 0.6,
       "returned": 5
     },
     {
@@ -658,7 +658,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.8,
+      "keyword_relevance": 0.4,
       "returned": 5
     },
     {
@@ -669,7 +669,7 @@
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
       "tone_alignment": 0.4,
-      "keyword_relevance": 0.8,
+      "keyword_relevance": 0.4,
       "returned": 5
     },
     {
@@ -712,7 +712,7 @@
       "precision_at_k": 0.0,
       "hit_at_k": 0.0,
       "topic_relevance": 0.0,
-      "tone_alignment": 0.4,
+      "tone_alignment": 0.2,
       "keyword_relevance": 0.0,
       "returned": 5
     },
@@ -734,8 +734,8 @@
       "precision_at_k": 1.0,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.6,
-      "keyword_relevance": 0.8,
+      "tone_alignment": 1.0,
+      "keyword_relevance": 1.0,
       "returned": 5
     },
     {
@@ -907,11 +907,11 @@
       "query": "I want to write about leading a team for professionals",
       "expected_category": "Leadership",
       "detected_category": null,
-      "precision_at_k": 1.0,
+      "precision_at_k": 0.4,
       "hit_at_k": 1.0,
-      "topic_relevance": 1.0,
-      "tone_alignment": 0.6,
-      "keyword_relevance": 0.6,
+      "topic_relevance": 0.0,
+      "tone_alignment": 0.0,
+      "keyword_relevance": 0.0,
       "returned": 5
     },
     {
@@ -929,11 +929,11 @@
       "query": "I want to write about running a retrospective for professionals",
       "expected_category": "Leadership",
       "detected_category": null,
-      "precision_at_k": 1.0,
+      "precision_at_k": 0.2,
       "hit_at_k": 1.0,
-      "topic_relevance": 1.0,
-      "tone_alignment": 0.6,
-      "keyword_relevance": 0.8,
+      "topic_relevance": 0.0,
+      "tone_alignment": 0.8,
+      "keyword_relevance": 0.2,
       "returned": 5
     },
     {
@@ -954,8 +954,8 @@
       "precision_at_k": 1.0,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.6,
-      "keyword_relevance": 0.8,
+      "tone_alignment": 0.4,
+      "keyword_relevance": 1.0,
       "returned": 5
     },
     {
@@ -976,8 +976,8 @@
       "precision_at_k": 1.0,
       "hit_at_k": 1.0,
       "topic_relevance": 1.0,
-      "tone_alignment": 0.4,
-      "keyword_relevance": 0.6,
+      "tone_alignment": 0.2,
+      "keyword_relevance": 0.2,
       "returned": 5
     },
     {

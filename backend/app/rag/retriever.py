@@ -92,13 +92,28 @@ class Retriever:
         for c in candidates.values():
             item = c.item
             kw = keyword_overlap(query.keywords, list(item.keywords or []), item.topic)
-            meta = 0.0
-            meta += 1.0 if query.knowledge_category and item.category == query.knowledge_category else 0.0
-            meta += 1.0 if item.tone == query.tone else 0.0
-            meta /= 2.0
+            meta_hits = [
+                1.0 if query.knowledge_category and item.category == query.knowledge_category else 0.0,
+                1.0 if item.tone == query.tone else 0.0,
+                1.0 if query.emotion and item.emotion == query.emotion else 0.0,
+                1.0 if query.audience and query.audience.lower() in (item.audience or "").lower() else 0.0,
+            ]
+            meta = sum(meta_hits) / len(meta_hits)
             vector_component = max(0.0, c.vector_score)
             final = w_v * vector_component + w_k * kw + w_m * meta
             scored.append(_item_view(item, final, c.vector_score))
+
+        # Diversity selection: avoid returning multiple items with the exact same hook_type + topic
+        ranked: list[dict[str, Any]] = []
+        seen_patterns: set[tuple[str, str]] = set()
+        for candidate in sorted(scored, key=lambda c: c["score"], reverse=True):
+            sig = (candidate["hook_type"], candidate["topic"])
+            if sig in seen_patterns and len(scored) > k:
+                continue
+            seen_patterns.add(sig)
+            ranked.append(candidate)
+            if len(ranked) == k:
+                break
 
         ranked = sorted(scored, key=lambda c: c["score"], reverse=True)[:k]
         return RetrievalResult(
