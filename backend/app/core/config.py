@@ -66,10 +66,14 @@ class Settings(BaseSettings):
     # Plans and limits
     free_generations_per_day: int = 3
     free_enhancements_per_day: int = 3
-    premium_daily_cap: int = 200
+    free_monthly_cap: int = 25
+    premium_daily_cap: int = 25
+    premium_monthly_cap: int = 100
     free_full_post_enabled: bool = False
     premium_max_variations: int = 3
     allow_mock_payments: bool = True
+    free_price_label: str = "$0"
+    premium_price_label: str = "$9.99"
 
     # RAG
     rag_top_k: int = 5

@@ -28,6 +28,7 @@ export interface UsageSummary {
   date: string;
   plan: Plan;
   features: { generate: UsageFeature; enhance: UsageFeature };
+  monthly?: UsageFeature;
 }
 
 export interface QualityScore {
@@ -157,15 +158,19 @@ export interface Taxonomy {
 
 export interface PlansInfo {
   free: {
+    price_label: string;
     generations_per_day: number;
     enhancements_per_day: number;
+    monthly_cap: number;
     full_post_generation: boolean;
     enhanced_post: boolean;
     variations: number;
     advanced_analysis: boolean;
   };
   premium: {
+    price_label: string;
     daily_cap: number;
+    monthly_cap: number;
     full_post_generation: boolean;
     enhanced_post: boolean;
     variations: number;

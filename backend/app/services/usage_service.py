@@ -24,11 +24,18 @@ class UsageService:
 
     def used_today(self, session: Session, user_id: str, feature: str) -> int:
         return self._repo.count_for_day(session, user_id, feature, today_utc())
-
+    
+    def used_this_month(self, session: Session, user_id: str) -> int:
+        month_start = today_utc().replace(day=1)
+        return self._repo.count_for_month(session, user_id, month_start)
+    
     def assert_available(self, session: Session, user: User, feature: str) -> None:
-        limit = self._access.daily_limit(user.plan, feature)
-        if self.used_today(session, user.id, feature) >= limit:
+        daily_limit = self._access.daily_limit(user.plan, feature)
+        if self.used_today(session, user.id, feature) >= daily_limit:
             raise UsageLimitError()
+        monthly_limit = self._access.monthly_limit(user.plan)
+        if self.used_this_month(session, user.id) >= monthly_limit:
+            raise UsageLimitError("You have reached your monthly limit for this plan.")
 
     def estimate_cost(self, tokens_in: int, tokens_out: int) -> float:
         cost = (tokens_in / 1_000_000) * self._settings.ai_input_price_per_1m
@@ -67,4 +74,15 @@ class UsageService:
             limit = self._access.daily_limit(user.plan, feature)
             used = self.used_today(session, user.id, feature)
             features[feature] = {"used": used, "limit": limit, "remaining": max(0, limit - used)}
-        return {"date": today_utc().isoformat(), "plan": user.plan, "features": features}
+        monthly_limit = self._access.monthly_limit(user.plan)
+        monthly_used = self.used_this_month(session, user.id)
+        return {
+            "date": today_utc().isoformat(),
+            "plan": user.plan,
+            "features": features,
+            "monthly": {
+                "used": monthly_used,
+                "limit": monthly_limit,
+                "remaining": max(0, monthly_limit - monthly_used),
+            },
+        }
