@@ -16,12 +16,9 @@ htmlcov/
 *.db
 *.sqlite
 
-# Node / Next.js
+# Node / Vite
 node_modules/
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
+dist/
 coverage/
 
 # Logs and OS files
