@@ -57,14 +57,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck
-        run: npm run typecheck
-
       - name: Run unit tests
         run: npm test
 
-      - name: Build Next.js app
+      - name: Build Vite app
         env:
-          NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
-          NEXT_PUBLIC_ENABLE_MOCK_PAYMENTS: "false"
+          VITE_API_BASE_URL: http://localhost:8000/api/v1
+          VITE_ENABLE_MOCK_PAYMENTS: "false"
         run: npm run build

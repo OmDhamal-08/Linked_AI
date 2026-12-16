@@ -40,7 +40,7 @@ wording is written by the model.</sub>
 
 | | |
 |---|---|
-| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS, React Hook Form, Zod |
+| Frontend | React 18, Vite, React Router, JavaScript, Tailwind CSS, React Hook Form, Zod |
 | Backend | FastAPI, Pydantic v2, SQLAlchemy 2, Alembic |
 | Database | PostgreSQL + pgvector (SQLite works for local dev) |
 | AI | OpenAI / Anthropic behind one interface, plus a mock provider for offline dev |
@@ -49,7 +49,7 @@ wording is written by the model.</sub>
 ## How it works
 
 ```text
-Next.js frontend ──REST /api/v1──► FastAPI
+React + Vite frontend ──REST /api/v1──► FastAPI
                                      │
              ┌───────────────────────┼──────────────────────┐
              ▼                       ▼                      ▼
@@ -98,8 +98,14 @@ backend/
   evaluation/      RAG evaluation script and query set
   tests/
 frontend/
-  app/             pages (landing, auth, dashboard, generate, enhance, history, analytics, admin…)
-  components/ hooks/ lib/ types/ __tests__/
+  index.html       entry HTML
+  src/
+    App.jsx        React Router routes and protected layout
+    pages/         pages (landing, auth, dashboard, generate, enhance, history, analytics, admin…)
+    components/    UI, layout, forms, post, dashboard, admin components
+    hooks/         auth context and cached taxonomy/plans hooks
+    lib/           API client, auth token storage, Zod schemas, utils
+    __tests__/     Vitest + Testing Library tests
 ```
 
 ## Running it locally
@@ -192,7 +198,7 @@ The included `synthetic_knowledge.csv` is generated sample data (`scripts/genera
 
 ```bash
 cd backend && pytest
-cd frontend && npm test && npm run typecheck
+cd frontend && npm test && npm run build
 ```
 
 RAG evaluation on the sample data:
@@ -226,7 +232,7 @@ Full interactive docs at `/docs` when running in development.
 - **Backend:** `backend/Dockerfile` runs migrations and starts Uvicorn on port 8000. Works on Render, Railway or Fly.io.
   Set `ENVIRONMENT=production`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGINS`, the AI keys and `ALLOW_MOCK_PAYMENTS=false`.
 - **Database:** any managed Postgres with pgvector (Supabase, Neon).
-- **Frontend:** Vercel, with `frontend/` as root and `NEXT_PUBLIC_API_BASE_URL` pointing at the backend.
+- **Frontend:** Any static host (Vercel, Netlify, Cloudflare Pages), with `frontend/` as root, `npm run build` (`dist/`), and `VITE_API_BASE_URL` pointing at the backend.
 
 ## Known limitations / what's next
 

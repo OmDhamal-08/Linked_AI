@@ -1,0 +1,45 @@
+import { cn } from "@/lib/utils";
+
+const tones = {
+  neutral: "bg-ink-100 text-ink-700",
+  success: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
+  warning: "bg-amber-50 text-amber-800 ring-1 ring-amber-200",
+  danger: "bg-red-50 text-red-700 ring-1 ring-red-200",
+  brand: "bg-brand-50 text-brand-800 ring-1 ring-brand-200",
+};
+
+export function Badge({ tone = "neutral", className, ...props }) {
+  return (
+    <span className={cn("inline-flex items-center rounded px-2 py-0.5 text-xs font-medium", tones[tone], className)} {...props} />
+  );
+}
+
+export function Alert({ tone = "neutral", title, children }) {
+  const isError = tone === "danger";
+  return (
+    <div role={isError ? "alert" : "status"} className={cn("rounded-md px-4 py-3 text-sm", tones[tone])}>
+      {title ? <p className="font-semibold">{title}</p> : null}
+      {children ? <div className={cn(title && "mt-1")}>{children}</div> : null}
+    </div>
+  );
+}
+
+export function Spinner({ className }) {
+  return (
+    <span
+      role="status"
+      aria-label="Loading"
+      className={cn("inline-block h-5 w-5 animate-spin rounded-full border-2 border-ink-300 border-t-brand-600", className)}
+    />
+  );
+}
+
+export function EmptyState({ title, description, action }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-ink-200 bg-white px-6 py-10 text-center">
+      <p className="text-sm font-semibold text-ink-800">{title}</p>
+      {description ? <p className="max-w-sm text-sm text-ink-500">{description}</p> : null}
+      {action ? <div className="mt-2">{action}</div> : null}
+    </div>
+  );
+}

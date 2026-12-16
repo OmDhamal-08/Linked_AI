@@ -1,5 +1,5 @@
 # Local development stack: PostgreSQL 16 with pgvector + the Linkdine AI API.
-# The Next.js frontend runs separately with `npm run dev` (it is deployed to Vercel in production).
+# The React + Vite frontend runs separately with `npm run dev` (it can be deployed to any static host such as Vercel).
 #
 #   docker compose up --build
 #
