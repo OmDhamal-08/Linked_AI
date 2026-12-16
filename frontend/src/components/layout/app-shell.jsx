@@ -27,7 +27,7 @@ export function AppShell({ children }) {
   return (
     <div className="min-h-screen bg-white">
       <header className="border-b border-ink-200">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 px-4 sm:h-14 sm:flex-nowrap sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 sm:h-14 sm:flex-nowrap sm:px-6">
           <Link to="/dashboard" className="flex-1 shrink-0 py-3 font-semibold text-ink-900 sm:flex-none sm:py-0">
             {APP_NAME}
           </Link>
@@ -60,7 +60,7 @@ export function AppShell({ children }) {
           </div>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <main id="main" className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {children}
       </main>
     </div>

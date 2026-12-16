@@ -96,6 +96,7 @@ export default function GeneratePage() {
               </Card>
             ) : result.post ? (
               <PostResult
+                stacked
                 postId={result.post_id}
                 text={result.post}
                 variations={result.variations}

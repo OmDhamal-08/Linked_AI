@@ -302,19 +302,25 @@ class GenerationService:
                 weaknesses=[s["message"] for s in suggestions],
                 missing_keywords=missing_kw,
             )
-            result = self._ai.complete(prompt)
-            provider, model = result.provider, result.model
-            tokens_in, tokens_out = result.input_tokens, result.output_tokens
-            validation = self._validator.validate(
-                result.text,
-                user_facts=req.text,
-                target_words=max(40, analysis["length_words"]),
-                keywords=req.keywords,
-                topic=analysis["topic"],
-            )
-            if validation.has_severe:
+            enhanced = None
+            for attempt in range(2):
+                result = self._ai.complete(prompt)
+                provider, model = result.provider, result.model
+                tokens_in += result.input_tokens
+                tokens_out += result.output_tokens
+                validation = self._validator.validate(
+                    result.text,
+                    user_facts=req.text,
+                    target_words=max(40, analysis["length_words"]),
+                    keywords=req.keywords,
+                    topic=analysis["topic"],
+                )
+                if not validation.has_severe:
+                    enhanced = validation.cleaned_text
+                    break
+                log_event(logger, logging.WARNING, "generation_rejected", codes=validation.codes, attempt=attempt, task="enhance")
+            if enhanced is None:
                 raise GenerationFailedError()
-            enhanced = validation.cleaned_text
         except AppError as exc:
             self._usage.record(session, user, feature=ENHANCE, status="failed", provider=provider, model=model, error_code=exc.code)
             raise

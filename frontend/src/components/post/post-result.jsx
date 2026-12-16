@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, Pencil, RefreshCw, Save } from "lucide-react";
+import { Check, Copy, Eye, Pencil, RefreshCw, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, Badge } from "@/components/ui/feedback";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +8,8 @@ import { ScoreCard } from "@/components/post/score-card";
 import { AnalysisPanel } from "@/components/post/analysis-panel";
 import { apiFetch, errorMessage } from "@/lib/api";
 import { copyText } from "@/lib/utils";
+
+const LINKEDIN_FOLD_CHARS = 210;
 
 export function PostResult({
   postId,
@@ -19,6 +21,7 @@ export function PostResult({
   suggestions = [],
   keywordsUsed = [],
   title = "Your post",
+  stacked = false,
   onRegenerate,
   regenerating = false,
 }) {
@@ -29,10 +32,15 @@ export function PostResult({
   const [current, setCurrent] = useState(null);
   const [tags, setTags] = useState(hashtags);
   const [copied, setCopied] = useState(false);
+  const [previewFold, setPreviewFold] = useState(false);
+  const [expandedFold, setExpandedFold] = useState(false);
   const [status, setStatus] = useState(null);
   const [saving, setSaving] = useState(false);
 
   const body = current ?? allVersions[activeIndex] ?? text;
+  const firstLineLength = body.split("\n")[0]?.length ?? 0;
+  const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0;
+  const isFolded = body.length > LINKEDIN_FOLD_CHARS;
 
   async function handleCopy() {
     const finalText = [body, tags.length ? tags.map((t) => `#${t}`).join(" ") : ""].filter(Boolean).join("\n\n");
@@ -79,14 +87,14 @@ export function PostResult({
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+    <div className={stacked ? "flex flex-col gap-6" : "grid gap-6 xl:grid-cols-[1.4fr_1fr]"}>
       <Card className="min-w-0">
-        <CardHeader className="flex-row items-center justify-between gap-3">
+        <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
             <CardTitle>{title}</CardTitle>
             {postId ? <span className="text-xs text-ink-500">Saved automatically to your history</span> : null}
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="secondary" size="sm" onClick={handleCopy} aria-label="Copy post">
               {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
               {copied ? "Copied" : "Copy"}
@@ -95,6 +103,19 @@ export function PostResult({
               <Button variant="secondary" size="sm" onClick={onRegenerate} loading={regenerating}>
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 Regenerate
+              </Button>
+            ) : null}
+            {!editing ? (
+              <Button
+                variant={previewFold ? "primary" : "secondary"}
+                size="sm"
+                onClick={() => {
+                  setPreviewFold((v) => !v);
+                  setExpandedFold(false);
+                }}
+              >
+                <Eye className="h-4 w-4" aria-hidden="true" />
+                {previewFold ? "Full view" : "LinkedIn preview"}
               </Button>
             ) : null}
             {!editing ? (
@@ -146,10 +167,55 @@ export function PostResult({
                 </Button>
               </div>
             </div>
+          ) : previewFold ? (
+            <div className="flex flex-col gap-3">
+              <article aria-label="LinkedIn feed preview" className="prose-post rounded-md border border-ink-200 bg-white p-5">
+                {isFolded && !expandedFold ? (
+                  <>
+                    <span>{body.slice(0, LINKEDIN_FOLD_CHARS).trimEnd()}</span>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedFold(true)}
+                      className="ml-1 font-medium text-ink-500 hover:text-ink-900"
+                    >
+                      …see more
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span>{body}</span>
+                    {isFolded ? (
+                      <button
+                        type="button"
+                        onClick={() => setExpandedFold(false)}
+                        className="ml-2 text-xs font-medium text-ink-500 hover:text-ink-900"
+                      >
+                        Show less
+                      </button>
+                    ) : null}
+                  </>
+                )}
+              </article>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-500">
+                <span>
+                  {body.length} chars · {wordCount} words
+                </span>
+                <span className={firstLineLength > LINKEDIN_FOLD_CHARS ? "text-amber-700" : "text-emerald-700"}>
+                  {firstLineLength > LINKEDIN_FOLD_CHARS
+                    ? `Opening line is ${firstLineLength} chars — LinkedIn folds around ${LINKEDIN_FOLD_CHARS} chars.`
+                    : `Opening line fits before LinkedIn's ${LINKEDIN_FOLD_CHARS}-char fold (${firstLineLength} chars).`}
+                </span>
+              </div>
+            </div>
           ) : (
-            <article aria-label="Post text" className="prose-post rounded-md bg-ink-50/60 p-5">
-              {body}
-            </article>
+            <div className="flex flex-col gap-2">
+              <article aria-label="Post text" className="prose-post rounded-md bg-ink-50/60 p-5">
+                {body}
+              </article>
+              <p className="text-right text-xs text-ink-400">
+                {body.length} chars · {wordCount} words
+              </p>
+            </div>
           )}
 
           {status ? <Alert tone={status.tone === "success" ? "success" : "danger"}>{status.message}</Alert> : null}
@@ -174,7 +240,7 @@ export function PostResult({
         </CardContent>
       </Card>
 
-      <div className="flex min-w-0 flex-col gap-6">
+      <div className={stacked ? "grid min-w-0 gap-6 md:grid-cols-2" : "flex min-w-0 flex-col gap-6"}>
         {score ? (
           <Card>
             <CardContent className="pt-5">

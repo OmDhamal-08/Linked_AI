@@ -756,12 +756,8 @@
   ],
   "leakage_terms": [
     "retrieved",
-    "retrieval",
     "knowledge base",
     "content intelligence",
-    "rag",
-    "vector",
-    "embedding",
     "system prompt"
   ],
   "suggestion_messages": {

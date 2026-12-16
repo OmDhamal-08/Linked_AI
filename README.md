@@ -44,7 +44,7 @@ wording is written by the model.</sub>
 | Backend | FastAPI, Pydantic v2, SQLAlchemy 2, Alembic |
 | Database | PostgreSQL + pgvector (SQLite works for local dev) |
 | AI | OpenAI / Anthropic behind one interface, plus a mock provider for offline dev |
-| Testing | pytest (94 tests), Vitest + Testing Library (23 tests) |
+| Testing | pytest (96 tests), Vitest + Testing Library (24 tests) |
 
 ## How it works
 

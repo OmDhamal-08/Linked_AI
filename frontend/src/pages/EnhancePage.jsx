@@ -100,6 +100,7 @@ export default function EnhancePage() {
                 <UpgradeBanner message={result.upgrade_hint} />
               ) : result.enhanced_post ? (
                 <PostResult
+                  stacked
                   postId={result.post_id}
                   text={result.enhanced_post}
                   hashtags={result.analysis.hashtags ?? []}

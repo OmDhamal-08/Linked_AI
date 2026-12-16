@@ -33,6 +33,10 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging(settings.log_level)
     if settings.auto_create_tables:
         ensure_schema(get_engine())
+    from app.services.container import get_container
+
+    # Pre-warm providers (e.g. local embedding model) at startup instead of on the first request.
+    get_container()
     log_event(logger, logging.INFO, "app_started", environment=settings.environment)
     yield
 
