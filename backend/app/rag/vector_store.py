@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import and_, select, text
+from sqlalchemy import and_, func, select, text
 from sqlalchemy.orm import Session
 
 from app.core.errors import VectorStoreError
@@ -50,16 +50,71 @@ class VectorStore(ABC):
 class PythonVectorStore(VectorStore):
     name = "python"
 
+    def __init__(self) -> None:
+        self._snapshot_key: tuple[int, Any] | None = None
+        self._cached_items: list[KnowledgeItem] = []
+        self._cached_matrix: Any = None  # numpy float32 (N, D) unit-normalized rows when numpy is available
+
+    def _load_active(self, session: Session) -> list[KnowledgeItem]:
+        key = session.execute(
+            select(func.count(KnowledgeItem.id), func.max(KnowledgeItem.updated_at)).where(KnowledgeItem.is_active.is_(True))
+        ).one()
+        snapshot_key = (int(key[0] or 0), key[1])
+        if snapshot_key != self._snapshot_key:
+            items = [
+                i
+                for i in session.scalars(select(KnowledgeItem).where(KnowledgeItem.is_active.is_(True))).all()
+                if i.embedding
+            ]
+            for item in items:
+                # Detach cached ORM objects from the request session so attributes remain readable across sessions.
+                session.expunge(item)
+            self._cached_items = items
+            self._cached_matrix = self._build_matrix(items)
+            self._snapshot_key = snapshot_key
+        return self._cached_items
+
+    @staticmethod
+    def _build_matrix(items: list[KnowledgeItem]) -> Any:
+        if not items:
+            return None
+        try:
+            import numpy as np
+        except ImportError:
+            return None
+        matrix = np.asarray([i.embedding for i in items], dtype=np.float32)
+        norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        return matrix / norms
+
     def search_similar(
         self, session: Session, query_vector: list[float], *, k: int, filters: dict[str, Any] | None = None
     ) -> list[Candidate]:
         try:
-            items = session.scalars(_active_filtered(session, filters)).all()
-            scored = [
-                Candidate(item=i, vector_score=_cosine(query_vector, i.embedding))
-                for i in items
-                if i.embedding
-            ]
+            items = self._load_active(session)
+            if not items:
+                return []
+            active_filters = {col: val for col, val in (filters or {}).items() if val and col in FILTER_COLUMNS}
+            if self._cached_matrix is not None:
+                import numpy as np
+
+                q = np.asarray(query_vector, dtype=np.float32)
+                q_norm = float(np.linalg.norm(q))
+                if q_norm == 0.0:
+                    scores = np.zeros(len(items), dtype=np.float32)
+                else:
+                    scores = self._cached_matrix @ (q / q_norm)
+                scored = [
+                    Candidate(item=item, vector_score=float(scores[idx]))
+                    for idx, item in enumerate(items)
+                    if all(getattr(item, col) == val for col, val in active_filters.items())
+                ]
+            else:
+                scored = [
+                    Candidate(item=i, vector_score=_cosine(query_vector, i.embedding))
+                    for i in items
+                    if all(getattr(i, col) == val for col, val in active_filters.items())
+                ]
         except Exception as exc:  # noqa: BLE001
             log_event(logger, logging.ERROR, "vector_search_failed", store=self.name, error=type(exc).__name__)
             raise VectorStoreError() from exc

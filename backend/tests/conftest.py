@@ -41,6 +41,21 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SYNTHETIC_CSV = REPO_ROOT / "data" / "raw" / "synthetic_knowledge.csv"
 
 
+def _synthetic_csv_bytes() -> bytes:
+    if SYNTHETIC_CSV.exists():
+        return SYNTHETIC_CSV.read_bytes()
+    import csv
+    import io
+    from scripts.generate_synthetic_dataset import build_records
+
+    rows = build_records()
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue().encode("utf-8")
+
+
 @pytest.fixture(scope="session")
 def client():
     Base.metadata.drop_all(get_engine())
@@ -58,7 +73,7 @@ def seeded(client):
     container = get_container()
     with get_session_factory()() as session:
         job = container.knowledge.ingest_upload(
-            session, filename="synthetic_knowledge.csv", content=SYNTHETIC_CSV.read_bytes(), created_by=None
+            session, filename="synthetic_knowledge.csv", content=_synthetic_csv_bytes(), created_by=None
         )
     assert job["status"] == "completed"
     return job
